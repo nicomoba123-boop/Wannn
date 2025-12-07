@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Pribadi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:#050510;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND CYBERPUNK */
+body::before, body::after{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  mix-blend-mode:screen; opacity:.33;
+}
+body::before{
+  background:linear-gradient(120deg,rgba(155,89,255,.4),transparent,rgba(80,180,255,.4));
+  clip-path:polygon(0 0,40% 0,10% 100%,0 100%);
+  animation:move1 18s linear infinite alternate;
+}
+body::after{
+  background:linear-gradient(-120deg,rgba(80,180,255,.4),transparent,rgba(155,89,255,.4));
+  clip-path:polygon(100% 0,100% 100%,60% 100%,90% 0);
+  animation:move2 22s linear infinite alternate;
+}
+@keyframes move1{from{transform:translateX(-20px);}to{transform:translateX(20px);}}
+@keyframes move2{from{transform:translateX(20px);}to{transform:translateX(-20px);}}
+
+/* HERO */
+.hero{
+  width:100%; height:72vh;
+  background:url('https://images.unsplash.com/photo-1520962918287-7448c2878f65?auto=format&w=1400&q=80') center/cover no-repeat;
+  position:relative;
+  display:flex; justify-content:center; align-items:center;
+}
+.hero::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at top,rgba(155,89,255,.45),transparent 55%),
+             radial-gradient(circle at bottom,rgba(0,204,255,.3),transparent 55%),
+             rgba(0,0,0,.65);
+  backdrop-filter:blur(6px);
+}
+.hero-inner{
+  position:relative; z-index:5;
+  width:92%; max-width:900px;
+  display:flex; flex-wrap:wrap; align-items:center; gap:24px;
+  animation:zoomIn .8s ease-out;
+}
+
+.hero-card{
+  flex:1 1 240px;
+  background:rgba(12,12,30,0.66);
+  padding:24px; border-radius:24px;
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 32px rgba(140,70,255,.45);
+  text-align:center;
+}
+.profile-img{
+  width:135px;height:135px;border-radius:50%;object-fit:cover;
+  border:4px solid rgba(255,255,255,.75);
+  box-shadow:0 0 26px rgba(150,80,255,.9);
+}
+.hero-name{margin-top:16px;font-size:26px;font-weight:700;}
+.hero-tag{font-size:13px;opacity:.85;}
+
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
+.hero-badge{
+  font-size:11px;padding:5px 10px;border-radius:999px;
+  background:rgba(10,10,40,.7);
+  border:1px solid rgba(180,200,255,.35);
+}
+
+/* Text */
+.hero-text{flex:1 1 260px;}
+.hero-text h1{font-size:28px;margin-bottom:10px;}
+.hero-text p{font-size:14px;opacity:.9;}
+
+.hero-cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;}
+.btn-main, .btn-ghost{
+  padding:8px 16px;border-radius:999px;font-size:13px;
+  display:flex;align-items:center;gap:6px;text-decoration:none;
+}
+.btn-main{
+  background:linear-gradient(90deg,#b56bff,#4bbdff); color:#fff;
+  box-shadow:0 0 18px rgba(120,70,255,.7);
+}
+.btn-main:hover{transform:translateY(-1px);}
+.btn-ghost{
+  background:rgba(20,20,40,.6);
+  border:1px solid rgba(200,220,255,.33);
+  color:#fff;
+}
+
+/* Sections */
+section{width:90%;max-width:880px;margin:30px auto;}
+
+.card{
+  background:rgba(255,255,255,.04);
+  padding:22px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 0 25px rgba(140,70,255,.28);
+  backdrop-filter:blur(14px);
+}
+h2{
+  font-size:20px;margin-bottom:10px;
+  background:linear-gradient(90deg,#c58bff,#5bc5ff);
+  -webkit-background-clip:text;color:transparent;
+  font-weight:700;
+}
+.info-item{margin:5px 0;font-size:14px;}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;}
+.gallery img{
+  width:100%;height:230px;object-fit:cover;border-radius:16px;
+  box-shadow:0 0 22px rgba(140,60,255,.35);
+  transition:.3s;
+}
+.gallery img:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 34px rgba(150,80,255,.6);
+}
+
+/* Footer premium */
+footer{
+  width:100%;
+  padding:30px 0;
+  margin-top:50px;
+  display:flex;justify-content:center;align-items:center;
+}
+.footer-inner{
+  text-align:center;
+  font-size:13px;
+  opacity:.65; color:#e8e8ff;
+  background:rgba(255,255,255,0.03);
+  padding:12px 26px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 20px rgba(150,80,255,.35);
+  animation:footerFade .8s ease-out;
+}
+@keyframes footerFade{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero{height:82vh;}
+  .hero-inner{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-card">
+      <img src="https://i.postimg.cc/43RvQD6x/Whats-App-Image-2025-12-07-at-16-36-31-e02eb8b7.jpg" class="profile-img">
+      <div class="hero-name">Alfi Husna</div>
+      <div class="hero-tag"> Finding beauty in every step</div>
+
+      <div class="hero-badges">
+        <div class="hero-badge">✨ Positive Vibes</div>
+        <div class="hero-badge">📸 Suka Foto</div>
+        <div class="hero-badge">🗺️ Suka Jalan-jalan</div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <h1>Halo Selamat Datang Di Halaman Web Site✨</h1>
+      <p>Tempat saya menyimpan cerita, foto, dan sedikit tentang diri saya. Hidup saya sederhana: kerja, ketawa, healing, dan terus belajar menjadi versi terbaik dari diri sendiri.</p>
+
+      <div class="hero-cta">
+        <a class="btn-main" href="https://tools.prinsh.com/admin/admin.mp4"><i class="fa-solid fa-envelope"></i> Klik pesan</a>
+        <a class="btn-ghost" href="#gallery"><i class="fa-solid fa-image"></i> Lihat Galeri</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BIODATA -->
+<section id="about">
+  <h2>Biodata</h2>
+  <div class="card">
+    <div class="info-item">📛 Nama Lengkap: ALFI HUSNA </div>
+    <div class="info-item">🎂 Tanggal Lahir: 07-26-2005</div>
+    <div class="info-item">🏠 Domisili: Aceh  / indonesia</div>
+    <div class="info-item">❤️ Status: Single / Taken / Rahasia</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <h2>Tentang Saya</h2>
+  <div class="card">
+    Aku bukan siapa-siapa yang sempurna, hanya seseorang yang sedang belajar menikmati hidup dengan caraku sendiri. Suka hal-hal sederhana, langit senja, dan tenang setelah lelah.
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Galeri</h2>
+  <div class="card">
+    <div class="gallery">
+      <img src="https://i.postimg.cc/BQWx3Wzp/Whats-App-Image-2025-12-07-at-16-36-31-853da8de.jpg">
+      <img src="https://i.postimg.cc/HsBs2Xbg/Whats-App-Image-2025-12-07-at-16-36-30-f0b9eda0.jpg">
+      <img src="https://i.postimg.cc/65mxq0dd/Whats-App-Image-2025-12-07-at-16-45-39-79dd4586.jpg">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Kontak</h2>
+  <div class="card">
+    <div class="info-item">📧 Email: gk boleh </div>
+    <div class="info-item">📱 WhatsApp: ijin dulu sama nico </div>
+    <div class="info-item">📍 Lokasi: ACEH</div>
+
+    <div class="social-icons" style="margin-top:14px;">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    © 2025 • Website Pribadi Dibuat oleh SEO NICWAN
+  </div>
+</footer>
+
+</body>
+</html>
